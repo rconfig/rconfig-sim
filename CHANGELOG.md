@@ -56,6 +56,11 @@ awk -F, -v OFS=, -v d="$PWD" 'NR>1 && $9 !~ /^\// {$9 = d "/" $9} 1' manifest.cs
 - Building from source now needs Go 1.26 or later.
 - A `hang` device's session cap is extended by the length of its hang, so long hangs are no longer cut short.
 
+### Security
+
+- Go dependencies updated, including the SSH library (`golang.org/x/crypto` v0.62.0), fixing
+  known SSH server vulnerabilities.
+
 ## [0.0.5] — 2026-09-27
 
 ### Breaking
