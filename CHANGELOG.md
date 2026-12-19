@@ -26,6 +26,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The 5-minute session cap is extended by the hang for a `hang` device, so long hangs are
   not cut short. Sessions on other devices keep the 5-minute cap.
 
+### Security
+
+- Go dependencies updated, including the SSH library (`golang.org/x/crypto` v0.62.0), fixing
+  known SSH server vulnerabilities. Building from source now needs Go 1.26 or newer.
+
 ## [0.0.5] — 2026-09-27
 
 ### Breaking

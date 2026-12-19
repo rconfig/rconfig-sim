@@ -16,20 +16,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # x/crypto and x/sys (and go.mod) require Go 1.24; test the floor + latest.
-        go: ['1.24', '1.25']
+        # x/crypto and x/sys (and go.mod) require Go 1.26; test the floor + latest.
+        go: ['1.26', '1.27']
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go ${{ matrix.go }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go }}
           check-latest: true
 
       - name: Cache Go build + module cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/go-build
