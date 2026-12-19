@@ -49,6 +49,7 @@ awk -F, -v OFS=, -v d="$PWD" 'NR>1 && $9 !~ /^\// {$9 = d "/" $9} 1' manifest.cs
 - `rcfg-sim-gen --counts` generates exactly the devices you ask for per model instead of percentages, and `rcfg-sim-gen catalogue --json` lists the device families, models, their options and the drivers. `--distribution` output is unchanged. See [rcfg-sim-gen](README.md#rcfg-sim-gen).
 - `sudo make setup` sets up a fresh host in one step: users, install, IP aliases, env files, a first build and the UI with a login, with metrics on loopback unless you set `METRICS_BIND`. See [One-step setup](README.md#one-step-setup).
 - `make adopt-data` moves an existing install's configs and manifest into the versioned `data/` layout used by the Build screen.
+- In the mesh-campus scenario, access-01 now answers `show mac address-table` and `show ip arp`, and its `show interfaces` and config list every port they use, all agreeing with its neighbours. See [mesh-campus](scenarios/mesh-campus/README.md).
 
 ### Changed
 

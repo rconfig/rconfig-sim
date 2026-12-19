@@ -22,6 +22,17 @@ The project follows [Semantic Versioning 2.0.0](https://semver.org/) and [Keep a
 - Bump to `0.1.0` only when the project reaches a "first stable feature set" milestone the maintainer explicitly declares — not automatically.
 - Bump to `1.0.0` when the maintainer explicitly declares API stability and is ready to commit to strict SemVer.
 
+### Changelog style
+
+[CHANGELOG.md](CHANGELOG.md) is read by users, not reviewers. Keep it short.
+
+- **One entry per user-visible change, 1–2 plain sentences.** Say what changed and why a user cares, not how it was built.
+- No implementation detail: no internal type or function names, no algorithms, no test internals, no file-by-file lists. That belongs in commit messages, the PR, or the README.
+- Link to the README for details rather than repeating them (`See [Admin API](README.md#admin-api).`).
+- Don't log changes to something added in the same unreleased cycle. Update the original `Added` entry instead, and drop entries for features that were added and removed before release.
+- Group related flags or env vars into one entry rather than one entry each.
+- `#### Migration` under `Breaking` is the only place for code blocks. Keep it to the minimum commands a user has to run.
+
 ### Post-1.0 — once we declare 1.0.0
 
 | Bump | When |
