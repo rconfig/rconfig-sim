@@ -13,6 +13,56 @@ GigabitEthernet0/2 is up, line protocol is up (connected)
   Description: to router1 Gi2
   MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
   Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/3 is up, line protocol is up (connected) 
+  Hardware is Gigabit Ethernet, address is 7c95.f3aa.0303 (bia 7c95.f3aa.0303)
+  Description: desk A-03
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/4 is up, line protocol is up (connected) 
+  Hardware is Gigabit Ethernet, address is 7c95.f3aa.0304 (bia 7c95.f3aa.0304)
+  Description: desk A-04
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/5 is up, line protocol is up (connected) 
+  Hardware is Gigabit Ethernet, address is 7c95.f3aa.0305 (bia 7c95.f3aa.0305)
+  Description: desk A-05
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/6 is up, line protocol is up (connected) 
+  Hardware is Gigabit Ethernet, address is 7c95.f3aa.0306 (bia 7c95.f3aa.0306)
+  Description: desk A-06
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/7 is up, line protocol is up (connected) 
+  Hardware is Gigabit Ethernet, address is 7c95.f3aa.0307 (bia 7c95.f3aa.0307)
+  Description: spare
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/8 is up, line protocol is up (connected) 
+  Hardware is Gigabit Ethernet, address is 7c95.f3aa.0308 (bia 7c95.f3aa.0308)
+  Description: lab bench 1
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/9 is up, line protocol is up (connected) 
+  Hardware is Gigabit Ethernet, address is 7c95.f3aa.0309 (bia 7c95.f3aa.0309)
+  Description: lab bench 2
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/10 is up, line protocol is up (connected) 
+  Hardware is Gigabit Ethernet, address is 7c95.f3aa.030a (bia 7c95.f3aa.030a)
+  Description: lab bench 3
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/11 is up, line protocol is up (connected) 
+  Hardware is Gigabit Ethernet, address is 7c95.f3aa.030b (bia 7c95.f3aa.030b)
+  Description: AP meeting room
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/12 is up, line protocol is up (connected) 
+  Hardware is Gigabit Ethernet, address is 7c95.f3aa.030c (bia 7c95.f3aa.030c)
+  Description: lab bench 5
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
 GigabitEthernet0/24 is up, line protocol is up (connected) 
   Hardware is Gigabit Ethernet, address is 7c95.f3aa.0318 (bia 7c95.f3aa.0318)
   Description: AP lobby
