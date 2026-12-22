@@ -25,6 +25,7 @@ import (
 	"github.com/rcfg-sim/rcfg-sim/internal/fault"
 	"github.com/rcfg-sim/rcfg-sim/internal/metrics"
 	"github.com/rcfg-sim/rcfg-sim/internal/profile"
+	"github.com/rcfg-sim/rcfg-sim/internal/volatile"
 )
 
 // Config is everything the Server needs to run. Only fields supplied by the CLI.
@@ -60,7 +61,11 @@ type Config struct {
 	// MaxSessionDuration caps a session's life (--max-session). Zero means
 	// the 5-minute default. A hang profile extends it by the hang.
 	MaxSessionDuration time.Duration
-	Logger             *slog.Logger
+	// Volatile adds a changing line to the running config of a chosen set of
+	// devices (--volatile-line, --volatile-count, --volatile-seed). Off when
+	// Volatile.Line is empty.
+	Volatile volatile.Spec
+	Logger   *slog.Logger
 }
 
 // Server owns the TCP listeners, SSH handshake machinery, loaded devices,
@@ -83,6 +88,7 @@ type Server struct {
 	metricsHTTP *http.Server
 	cmdFiles    *cmdFiles
 	profiles    map[int]*profile.Profile // by port; absent = normal device
+	volatiles   map[int]*volatile.Device // by port; absent = config served as stored
 }
 
 // New loads host key + device configs and prepares the Server, but does NOT
@@ -150,6 +156,10 @@ func New(cfg Config) (*Server, error) {
 		profiles: profiles,
 	}
 	srv.logProfiles(devs)
+	if err := srv.setupVolatile(devs); err != nil {
+		cancel()
+		return nil, err
+	}
 	// Pre-register the command_duration label values every registered driver can
 	// emit, so vendor-specific values (e.g. TL1) appear in /metrics at zero from
 	// the first scrape — the same guarantee metrics.KnownCommands gives Cisco.
@@ -543,6 +553,7 @@ func (s *Server) handleSession(ch ssh.Channel, reqs <-chan *ssh.Request, dev *co
 		rawConn:        rawConn,
 		cmdFiles:       s.cmdFiles,
 		profile:        prof,
+		volatile:       s.volatiles[dev.Port],
 		connDone:       connDone,
 		serverDone:     s.ctx.Done(),
 	}

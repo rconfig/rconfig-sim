@@ -64,6 +64,10 @@ type Registry struct {
 	AuthAttempts      *prometheus.CounterVec
 	HandshakeDuration prometheus.Histogram
 	FaultsInjected    *prometheus.CounterVec
+
+	// Set by EnableVolatile; nil while the feature is off.
+	VolatileDevices prometheus.Gauge
+	VolatileReads   prometheus.Counter
 }
 
 // New constructs a Registry with every metric created, every bounded label
@@ -146,6 +150,22 @@ func New() *Registry {
 	}
 
 	return r
+}
+
+// EnableVolatile registers the volatile-line metrics, with devices as the gauge
+// value. It is called only when --volatile-line is set, so /metrics is unchanged
+// when the feature is off.
+func (r *Registry) EnableVolatile(devices int) {
+	r.VolatileDevices = prometheus.NewGauge(prometheus.GaugeOpts{
+		Name: "rcfgsim_volatile_devices",
+		Help: "Devices on this instance whose running config carries a volatile line.",
+	})
+	r.VolatileReads = prometheus.NewCounter(prometheus.CounterOpts{
+		Name: "rcfgsim_volatile_reads_total",
+		Help: "Running config reads served with a fresh volatile line.",
+	})
+	r.reg.MustRegister(r.VolatileDevices, r.VolatileReads)
+	r.VolatileDevices.Set(float64(devices))
 }
 
 // Gatherer returns the raw Prometheus gatherer, used by tests for parsing

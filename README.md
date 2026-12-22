@@ -1201,6 +1201,25 @@ The manifest takes an optional 11th column, `profile`, holding one profile witho
 - `refuse` sessions count as `rcfgsim_sessions_total{result="error"}`. `disconnect` sessions count as `{result="disconnect"}` and under `rcfgsim_faults_injected_total{type="disconnect_mid"}`. Hung sessions show in `rcfgsim_session_duration_seconds`.
 - Profiles work for every driver: Cisco IOS, Junos and the TL1 personalities.
 
+## Volatile config lines
+
+Generated configs never change, so a second backup of the fleet finds no changes. A **volatile line** makes a fixed set of devices return a running config that differs on every read, for testing change detection at scale.
+
+```bash
+rcfg-sim \
+  --volatile-line 'ntp clock-period %d' \
+  --volatile-count 7000 \
+  --volatile-seed 42 \
+  ...
+```
+
+- `--volatile-line` is the line to add, with exactly one `%d`. Each read fills it with a new number. Empty (the default) turns the feature off, and the simulator logs `volatile: off`.
+- `--volatile-count` is how many devices carry the line, counted across the **whole manifest**, not per instance. Every instance reads the manifest's hostnames, ranks them by a hash of `--volatile-seed` (default 42) and the hostname, and takes the lowest N. So the same seed picks the same devices on every run, however the fleet is split across IPs. The pick is independent of `--device-profiles`.
+- Only Cisco IOS devices can carry the line, and only they are counted. If fewer than `--volatile-count` can carry it, the simulator logs an error and refuses to start, so a run always has exactly the count asked for.
+- The line goes after the last `ntp server` line, or before the final `end` when there is none. It is added to `show running-config` only. `show startup-config` stays the stored file, as on a device that has not saved.
+- Faults and profiles apply as usual. A `--commands-root` file for `show running-config` takes precedence over the volatile line.
+- At startup each instance logs `volatile line active` with its device count and up to 50 hostnames. Two metrics appear only while the feature is on: `rcfgsim_volatile_devices` (gauge, this instance's devices) and `rcfgsim_volatile_reads_total` (counter, reads served with a fresh line).
+
 ---
 
 ## Metrics reference

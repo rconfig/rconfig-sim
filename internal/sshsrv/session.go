@@ -15,6 +15,7 @@ import (
 	"github.com/rcfg-sim/rcfg-sim/internal/fault"
 	"github.com/rcfg-sim/rcfg-sim/internal/metrics"
 	"github.com/rcfg-sim/rcfg-sim/internal/profile"
+	"github.com/rcfg-sim/rcfg-sim/internal/volatile"
 )
 
 // sessionCtx is everything the shell loop needs to service one channel.
@@ -38,6 +39,9 @@ type sessionCtx struct {
 
 	// profile is this device's behaviour profile; nil for a normal device.
 	profile *profile.Profile
+	// volatile serves this device's running config with a changing line; nil
+	// for every other device (--volatile-line).
+	volatile *volatile.Device
 	// hung is set once a hang profile has run its hang in this session.
 	hung bool
 	// connDone closes when the connection ends; serverDone when the server

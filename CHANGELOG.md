@@ -19,6 +19,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `--max-session` (default `5m`) sets how long a session may last before the simulator
   closes it. Raise it for `latency` devices whose sessions run past 5 minutes, or the
   simulator, not the client under test, ends them. A `hang` device still adds its hang.
+- **Volatile config lines**: `--volatile-line 'ntp clock-period %d'` adds a line to the
+  running config of `--volatile-count` devices, with a new value on every read, so repeated
+  backups find changes. `--volatile-seed` (default 42) decides which devices, across the whole
+  manifest. Cisco IOS only; startup fails if fewer devices can carry the line than asked for.
+  New metrics `rcfgsim_volatile_devices` and `rcfgsim_volatile_reads_total`, present only when
+  the feature is on. See [Volatile config lines](README.md#volatile-config-lines).
 - In the mesh-campus scenario, access-01 now answers `show mac address-table` and `show ip arp`, and its `show interfaces` and config list every port they use, all agreeing with its neighbours. See [mesh-campus](scenarios/mesh-campus/README.md).
 
 ### Changed
