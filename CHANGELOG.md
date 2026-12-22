@@ -25,6 +25,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   manifest. Cisco IOS only; startup fails if fewer devices can carry the line than asked for.
   New metrics `rcfgsim_volatile_devices` and `rcfgsim_volatile_reads_total`, present only when
   the feature is on. See [Volatile config lines](README.md#volatile-config-lines).
+- **SNMP trap generator**: a new binary, `rcfg-sim-trap`, sends SNMPv2c traps to `--target`
+  at `--rate` traps per second (`--burst` per tick) for `--duration`, on an absolute
+  schedule that catches up after a pause. `--source-ips` sends from each IP in turn, and
+  `--seq-oid` adds a rising sequence number. The community is read from the environment
+  variable named by `--community-env`, never from a flag, and is never logged. It ends
+  with a JSON summary (also `--summary-out`) giving the achieved rate, the overall drift and
+  the worst one-minute drift. With `--metrics-addr`, metrics `rcfgsim_traps_sent_total`,
+  `rcfgsim_trap_send_errors_total`, `rcfgsim_trap_target_rate` and
+  `rcfgsim_trap_schedule_lag_seconds`. `make build` and `make install` include it. See
+  [SNMP trap generator](README.md#snmp-trap-generator).
 - In the mesh-campus scenario, access-01 now answers `show mac address-table` and `show ip arp`, and its `show interfaces` and config list every port they use, all agreeing with its neighbours. See [mesh-campus](scenarios/mesh-campus/README.md).
 
 ### Changed
