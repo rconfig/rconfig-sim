@@ -38,6 +38,9 @@ func main() {
 	flag.StringVar(&cfg.CommandsRoot, "commands-root", "", "directory of per-device command output files, DIR/<hostname>/<slug>.txt (empty = disabled)")
 	flag.Int64Var(&cfg.ProfileSeed, "profile-seed", 42, "seed deciding which devices --device-profiles picks; same seed, same devices")
 	flag.IntVar(&cfg.MaxConcurrentSessions, "max-concurrent-sessions", 5000, "semaphore cap on concurrent sessions")
+	flag.StringVar(&cfg.Volatile.Line, "volatile-line", "", "config line with exactly one %d, e.g. 'ntp clock-period %d', added to the running config of --volatile-count devices with a new value on every read (empty = off)")
+	flag.IntVar(&cfg.Volatile.Count, "volatile-count", 0, "how many devices across the whole manifest carry --volatile-line; startup fails if fewer can carry it (Cisco IOS only)")
+	flag.Int64Var(&cfg.Volatile.Seed, "volatile-seed", 42, "seed deciding which devices carry --volatile-line; same seed, same devices")
 	flag.DurationVar(&cfg.MaxSessionDuration, "max-session", 5*time.Minute, "longest a session may last before the simulator closes it; a hang profile adds its hang")
 
 	flag.Parse()

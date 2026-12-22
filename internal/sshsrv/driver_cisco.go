@@ -75,6 +75,12 @@ func (ciscoIOS) Serve(ctx *sessionCtx) {
 		ctx.applyResponseDelay()
 
 		resp := Dispatch(cmd, canonical, state)
+		if cmd == CmdShowRunningConfig && ctx.volatile != nil {
+			resp.ConfigOutput = ctx.volatile.Render()
+			if ctx.metrics != nil && ctx.metrics.VolatileReads != nil {
+				ctx.metrics.VolatileReads.Inc()
+			}
+		}
 
 		if resp.RequestEnablePassword {
 			if _, err := writeAndCount(ctx, []byte("Password: ")); err != nil {

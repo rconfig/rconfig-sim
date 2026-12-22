@@ -94,6 +94,34 @@ func LoadForListener(manifestPath, listenIP string, portStart, portCount int) ([
 	return devices, nil
 }
 
+// ReadHostnames returns the hostname of every manifest row, across all IPs and
+// ports, whose template column passes keep. It maps no configs.
+func ReadHostnames(manifestPath string, keep func(template string) bool) ([]string, error) {
+	f, err := os.Open(manifestPath)
+	if err != nil {
+		return nil, fmt.Errorf("open manifest: %w", err)
+	}
+	defer f.Close()
+
+	rows, err := csv.NewReader(f).ReadAll()
+	if err != nil {
+		return nil, fmt.Errorf("read manifest: %w", err)
+	}
+	var out []string
+	for i, row := range rows {
+		if i == 0 {
+			continue // header
+		}
+		if len(row) < 10 {
+			return nil, fmt.Errorf("manifest row %d: %d columns, want 10", i, len(row))
+		}
+		if keep(row[4]) {
+			out = append(out, row[0])
+		}
+	}
+	return out, nil
+}
+
 // UnloadAll releases every mmap held by the given devices. Safe to call multiple times.
 func UnloadAll(devices []*Device) {
 	for _, d := range devices {
