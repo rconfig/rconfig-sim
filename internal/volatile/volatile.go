@@ -6,17 +6,15 @@ package volatile
 
 import (
 	"bytes"
-	"encoding/binary"
 	"errors"
 	"fmt"
-	"hash/fnv"
-	"sort"
 	"strconv"
 	"strings"
 	"sync/atomic"
 	"time"
 
 	"github.com/rcfg-sim/rcfg-sim/internal/configs"
+	"github.com/rcfg-sim/rcfg-sim/internal/pick"
 )
 
 // valueBase and valueSpan set the numbers the line carries:
@@ -59,52 +57,13 @@ func (s Spec) Validate() error {
 // the line. Hostnames are ranked by a hash of seed and hostname and the lowest n
 // are taken, so the choice depends only on the seed and the set of eligible
 // hostnames, never on their order or on how the fleet is split across listeners.
-// It fails when fewer than n devices are eligible.
+// The "volatile" domain keeps these picks independent of other picks made with the
+// same seed. It fails when fewer than n devices are eligible.
 func Pick(eligible []string, seed int64, n int) ([]string, error) {
 	if n > len(eligible) {
 		return nil, fmt.Errorf("--volatile-count %d: only %d devices in the manifest can carry the line (Cisco IOS)", n, len(eligible))
 	}
-	type ranked struct {
-		key  uint64
-		host string
-	}
-	all := make([]ranked, len(eligible))
-	for i, h := range eligible {
-		all[i] = ranked{rank(h, seed), h}
-	}
-	sort.Slice(all, func(i, j int) bool {
-		if all[i].key != all[j].key {
-			return all[i].key < all[j].key
-		}
-		return all[i].host < all[j].host
-	})
-	out := make([]string, n)
-	for i := range out {
-		out[i] = all[i].host
-	}
-	return out, nil
-}
-
-// rank hashes seed and hostname with FNV-1a and the SplitMix64 finaliser. The
-// "volatile" domain keeps these picks independent of device profile picks made
-// with the same seed.
-func rank(hostname string, seed int64) uint64 {
-	h := fnv.New64a()
-	var seedBytes [8]byte
-	binary.LittleEndian.PutUint64(seedBytes[:], uint64(seed))
-	_, _ = h.Write(seedBytes[:])
-	_, _ = h.Write([]byte("volatile\x00"))
-	_, _ = h.Write([]byte(hostname))
-	return mix64(h.Sum64())
-}
-
-func mix64(x uint64) uint64 {
-	x ^= x >> 30
-	x *= 0xbf58476d1ce4e5b9
-	x ^= x >> 27
-	x *= 0x94d049bb133111eb
-	x ^= x >> 31
-	return x
+	return pick.Lowest(eligible, seed, n, "volatile")
 }
 
 // Device is one device's config with the place for the line worked out once.

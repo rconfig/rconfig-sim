@@ -25,6 +25,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   manifest. Cisco IOS only; startup fails if fewer devices can carry the line than asked for.
   New metrics `rcfgsim_volatile_devices` and `rcfgsim_volatile_reads_total`, present only when
   the feature is on. See [Volatile config lines](README.md#volatile-config-lines).
+- **Upload generator**: a new binary, `rcfg-sim-push`, uploads the stored configs of chosen
+  manifest devices to `--target` over FTP, SFTP or TFTP at a steady rate (`--rate` with
+  `--duration`, or `--once`), then prints the same JSON summary as `rcfg-sim-trap`. Devices are
+  chosen with `--count` or `--percent` and `--seed`, independently of the volatile and profile
+  picks. File names come from `--name-template` (`{hostname}` `{ip}` `{port}` `{seq}` `{ts}`
+  `{map}`, with `--name-map`). `--volatile-line` makes every upload differ. The user name and
+  password come only from the environment variables named by `--user-env` and `--pass-env`.
+  SFTP always checks the host key against `--known-hosts`. Metrics with `--metrics-addr`:
+  `rcfgsim_uploads_total`, `rcfgsim_upload_bytes_total`, `rcfgsim_upload_duration_seconds`.
+  New dependencies: `github.com/pkg/sftp` (BSD-2-Clause, with `github.com/kr/fs`, BSD-3-Clause)
+  and `github.com/jlaffaye/ftp` (ISC). See [Upload generator](README.md#upload-generator).
 - **SNMP trap generator**: a new binary, `rcfg-sim-trap`, sends SNMPv2c traps to `--target`
   at `--rate` traps per second (`--burst` per tick) for `--duration`, on an absolute
   schedule that catches up after a pause. `--source-ips` sends from each IP in turn, and
