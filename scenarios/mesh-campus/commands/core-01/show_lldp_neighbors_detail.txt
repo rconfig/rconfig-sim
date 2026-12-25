@@ -37,3 +37,5 @@ Interface Ethernet2 detected 1 LLDP neighbors:
     Interface Number          : 1
 
 Interface Ethernet3 detected 0 LLDP neighbors:
+
+Interface Ethernet4 detected 0 LLDP neighbors:

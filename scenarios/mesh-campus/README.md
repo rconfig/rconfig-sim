@@ -26,6 +26,19 @@ access-01 also answers `show mac address-table` and `show ip arp`, and both agre
 - ap-lobby-01 (10.20.10.50) is not in the ARP table, because access-01 has no address in its subnet.
 - `show interfaces` lists Vlan1, Gi0/2 (router1) and every port the MAC table uses (Gi0/1, Gi0/3 to Gi0/12 and Gi0/24), each with a description, as the config does. Two descriptions are wrong on purpose, for a Mesh check: Gi0/7 says `spare` but has an endpoint on it, and Gi0/11 says `AP meeting room` but has an ordinary endpoint and no LLDP neighbour.
 
+core-01 also answers `show mac address-table` and `show ip arp`, and both agree with its neighbours:
+
+- The MAC table holds 17 entries: dist-01 on Et1, access-01 and the endpoints behind it on Et2, and four hosts on Et4, among them 10.20.0.10 and 10.20.0.11. Ethernet4 goes to a virtual machine host that sends no LLDP, so it is the edge port those hosts are on: access-01 and dist-01 only see them through their uplinks.
+- A multicast table with one entry and a total of its own follows, as EOS prints it. A parser must not read it as part of the first.
+- The ARP table holds the 4 other devices of the management subnet on Management1, where core-01 has its address.
+- Both are written by hand in the shape Arista documents. They prove the session, not the format.
+
+dist-01 also answers `show ethernet-switching table` (the ELS layout) and `show arp no-resolve`, and both agree with its neighbours:
+
+- The MAC table holds 4 entries in VLAN `default`, all learned on ge-0/0/0.0, its only link up: core-01, access-01 and the two hosts (10.20.0.10 and 10.20.0.11).
+- The ARP table holds the same 4 devices on fxp0.0, where dist-01 has its address.
+- Both are written by hand in the shape Juniper documents. They prove the session, not the format.
+
 ## Run
 
 The manifest `ip` column holds the address rConfig reaches the sim on (checked in as `10.1.1.2`), and `config_file` paths are absolute. Adjust both for your host, then:

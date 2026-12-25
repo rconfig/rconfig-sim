@@ -1,0 +1,31 @@
+          Mac Address Table
+------------------------------------------------------------------
+
+Vlan    Mac Address       Type        Ports      Moves   Last Move
+----    -----------       ----        -----      -----   ---------
+1       0050.56a1.2b3c    DYNAMIC     Et4        1       6 days, 3:12:40 ago
+1       0050.56a1.2b3d    DYNAMIC     Et4        1       6 days, 3:12:38 ago
+1       2c6b.f5aa.0201    DYNAMIC     Et1        1       3 days, 2:14:07 ago
+1       7c95.f3aa.0300    DYNAMIC     Et2        1       3 days, 2:13:51 ago
+10      0024.e8d1.4c22    DYNAMIC     Et2        1       1 day, 5:20:11 ago
+10      00a2.eeb1.5c10    DYNAMIC     Et2        1       3 days, 2:10:02 ago
+10      1866.da3f.9e01    DYNAMIC     Et2        2       0:42:19 ago
+10      3c52.82a1.0f11    DYNAMIC     Et4        1       6 days, 3:11:05 ago
+10      5cf9.dd7a.1b04    DYNAMIC     Et2        1       1 day, 1:07:33 ago
+10      a4bb.6d2e.7f40    DYNAMIC     Et2        1       7:55:08 ago
+10      d89e.f312.6c08    DYNAMIC     Et2        1       2 days, 9:31:44 ago
+20      0004.f2e1.33a0    DYNAMIC     Et2        1       3 days, 1:58:20 ago
+20      001b.21c4.7a10    DYNAMIC     Et2        1       3 days, 1:58:12 ago
+20      3c52.82a1.0f12    DYNAMIC     Et4        1       6 days, 3:11:04 ago
+20      7085.c2b4.10e9    DYNAMIC     Et2        3       0:12:51 ago
+20      b083.fe6a.2d51    DYNAMIC     Et2        1       22:40:36 ago
+20      f8b1.56c0.88d3    DYNAMIC     Et2        1       5:03:27 ago
+Total Mac Addresses for this criterion: 17
+
+          Multicast Mac Address Table
+------------------------------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       ----        -----
+1       0100.5e01.0101    STATIC      Et2
+Total Mac Addresses for this criterion: 1
