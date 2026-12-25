@@ -1626,7 +1626,7 @@ DIR/
 - File-served commands record under a single metric label: `rcfgsim_command_duration_seconds{command="file"}`.
 - This applies to the `cisco_ios` and `junos` drivers. TL1 drivers do not look up files.
 
-A minimal layout is in [scenarios/example/commands/](scenarios/example/commands/). A full multi-vendor scenario (EOS, Junos and IOS with matching LLDP/CDP neighbours) is in [scenarios/mesh-campus/](scenarios/mesh-campus/), with a step-by-step [playbook](scenarios/mesh-campus/PLAYBOOK.md).
+A minimal layout is in [scenarios/example/commands/](scenarios/example/commands/). A full multi-vendor scenario (EOS, Junos and the Cisco family with matching LLDP/CDP neighbours) is in [scenarios/mesh-campus/](scenarios/mesh-campus/), with a step-by-step [playbook](scenarios/mesh-campus/PLAYBOOK.md).
 
 ### `junos` driver
 

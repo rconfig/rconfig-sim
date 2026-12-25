@@ -1,0 +1,10 @@
+Thu Dec 25 10:14:02.318 UTC
+
+-------------------------------------------------------------------------------
+0/RP0/CPU0
+-------------------------------------------------------------------------------
+Address         Age        Hardware Addr   State      Type  Interface
+10.20.0.1       00:12:44   5254.00aa.0101  Dynamic    ARPA  MgmtEth0/RP0/CPU0/0
+10.20.0.204     00:03:19   5254.00cc.0400  Dynamic    ARPA  MgmtEth0/RP0/CPU0/0
+10.20.0.205     -          5254.00dd.0500  Interface  ARPA  MgmtEth0/RP0/CPU0/0
+10.20.0.206     01:40:07   5254.00ee.0611  Dynamic    ARPA  MgmtEth0/RP0/CPU0/0

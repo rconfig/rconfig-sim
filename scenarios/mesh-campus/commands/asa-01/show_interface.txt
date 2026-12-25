@@ -1,0 +1,38 @@
+Interface GigabitEthernet0/0 "outside", is up, line protocol is up
+  Hardware is i82574L rev00, BW 1000 Mbps, DLY 10 usec
+	Auto-Duplex(Full-duplex), Auto-Speed(1000 Mbps)
+	Input flow control is unsupported, output flow control is off
+	Description: internet edge
+	MAC address 5254.00ee.0610, MTU 1500
+	IP address 198.51.100.2, subnet mask 255.255.255.0
+	0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+  Traffic Statistics for "outside":
+	1204 packets input, 98112 bytes
+	980 packets output, 71034 bytes
+Interface GigabitEthernet0/1 "inside", is up, line protocol is up
+  Hardware is i82574L rev00, BW 1000 Mbps, DLY 10 usec
+	Auto-Duplex(Full-duplex), Auto-Speed(1000 Mbps)
+	Input flow control is unsupported, output flow control is off
+	Description: to nx-01 Ethernet1/3
+	MAC address 5254.00ee.0611, MTU 1500
+	IP address 10.20.0.206, subnet mask 255.255.255.0
+	0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+  Traffic Statistics for "inside":
+	1204 packets input, 98112 bytes
+	980 packets output, 71034 bytes
+Interface GigabitEthernet0/2 "", is administratively down, line protocol is down
+  Hardware is i82574L rev00, BW 1000 Mbps, DLY 10 usec
+	Auto-Duplex, Auto-Speed
+	Input flow control is unsupported, output flow control is off
+	Available but not configured via nameif
+	MAC address 5254.00ee.0612, MTU not set
+	IP address unassigned
+	0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+Interface Management0/0 "", is down, line protocol is down
+  Hardware is i82574L rev00, BW 1000 Mbps, DLY 10 usec
+	Auto-Duplex, Auto-Speed
+	Input flow control is unsupported, output flow control is off
+	Available but not configured via nameif
+	MAC address 5254.00ee.0613, MTU not set
+	IP address unassigned
+	0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort

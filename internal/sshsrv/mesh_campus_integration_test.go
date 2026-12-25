@@ -94,6 +94,10 @@ func TestMeshCampus_CommandFiles(t *testing.T) {
 		{"core-01", "core-01>", "terminal length 0"},
 		{"dist-01", "admin@dist-01> ", "set cli screen-length 0"},
 		{"access-01", "access-01>", "terminal length 0"},
+		{"nx-01", "nx-01>", "terminal length 0"},
+		{"xr-01", "xr-01>", "terminal length 0"},
+		{"asa-01", "asa-01>", "terminal pager 0"},
+		{"smb-01", "smb-01>", "terminal length 0"},
 	}
 	if len(cases) != len(ports) {
 		t.Fatalf("scenario has %d devices, test covers %d", len(ports), len(cases))

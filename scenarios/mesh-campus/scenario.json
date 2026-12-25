@@ -1,0 +1,22 @@
+{
+  "id": "mesh-campus",
+  "name": "Mesh campus",
+  "description": "Seven devices with matching LLDP and CDP neighbours across EOS, Junos, IOS, NX-OS, IOS XR, ASA and Cisco SMB.",
+  "version": 2,
+  "drivers": ["cisco_ios", "junos"],
+  "auth": { "mode": "any_password" },
+  "ssh_auth": "password",
+  "topology": {
+    "nodes": [
+      { "id": "core-01", "tier": 0 },
+      { "id": "dist-01", "tier": 1 },
+      { "id": "access-01", "tier": 2 },
+      { "id": "nx-01", "tier": 1 },
+      { "id": "xr-01", "tier": 2 },
+      { "id": "asa-01", "tier": 2 },
+      { "id": "smb-01", "tier": 2 }
+    ],
+    "links": [["core-01", "dist-01"], ["core-01", "access-01"], ["core-01", "nx-01"], ["nx-01", "xr-01"], ["nx-01", "asa-01"], ["nx-01", "smb-01"]]
+  },
+  "suggested_runtime": { "faults": {}, "delay_ms": { "min": 50, "max": 300 } }
+}

@@ -47,6 +47,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   `rcfgsim_trap_schedule_lag_seconds`. `make build` and `make install` include it. See
   [SNMP trap generator](README.md#snmp-trap-generator).
 - In the mesh-campus scenario, access-01 now answers `show mac address-table` and `show ip arp`, and its `show interfaces` and config list every port they use, all agreeing with its neighbours. See [mesh-campus](scenarios/mesh-campus/README.md).
+- The mesh-campus scenario has four more devices, nx-01 (NX-OS), xr-01 (IOS XR), asa-01 (ASA) and smb-01 (Cisco SMB), so it is now version 2 with seven devices and needs seven ports.
 
 ### Changed
 

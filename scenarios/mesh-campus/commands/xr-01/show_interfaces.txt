@@ -1,0 +1,34 @@
+Thu Dec 25 10:14:02.318 UTC
+Loopback0 is up, line protocol is up
+  Interface state transitions: 1
+  Hardware is Loopback interface(s)
+  Description: router id
+  Internet address is 10.255.0.5/32
+  MTU 1500 bytes, BW 1000000 Kbit
+     reliability 255/255, txload 0/255, rxload 0/255
+
+MgmtEth0/RP0/CPU0/0 is up, line protocol is up
+  Interface state transitions: 1
+  Hardware is Management Ethernet, address is 5254.00dd.0500 (bia 5254.00dd.0500)
+  Description: oob management
+  Internet address is 10.20.0.205/24
+  MTU 1514 bytes, BW 1000000 Kbit
+     reliability 255/255, txload 0/255, rxload 0/255
+  Full-duplex, 1000Mb/s, link type is autonegotiation
+
+GigabitEthernet0/0/0/0 is up, line protocol is up
+  Interface state transitions: 1
+  Hardware is GigabitEthernet, address is 5254.00dd.0510 (bia 5254.00dd.0510)
+  Description: to nx-01 Ethernet1/2
+  Internet address is Unknown
+  MTU 1514 bytes, BW 1000000 Kbit
+     reliability 255/255, txload 0/255, rxload 0/255
+  Full-duplex, 1000Mb/s, link type is autonegotiation
+
+GigabitEthernet0/0/0/1 is administratively down, line protocol is administratively down
+  Interface state transitions: 1
+  Hardware is GigabitEthernet, address is 5254.00dd.0511 (bia 5254.00dd.0511)
+  Internet address is Unknown
+  MTU 1514 bytes, BW 1000000 Kbit
+     reliability 255/255, txload 0/255, rxload 0/255
+  Full-duplex, 1000Mb/s, link type is autonegotiation

@@ -1,0 +1,10 @@
+Aging time is 300 sec
+
+    VLAN          MAC Address         Port       Type
+------------ --------------------- ---------- ----------
+     1         52:54:00:ff:07:00   0          self
+     1         52:54:00:cc:04:14   gi1/0/1    dynamic
+     1         52:54:00:aa:01:01   gi1/0/1    dynamic
+     1         52:54:00:cc:04:00   gi1/0/1    dynamic
+     30        00:11:32:b4:7a:01   gi1/0/2    dynamic
+     30        00:11:32:b4:7a:02   gi1/0/3    static

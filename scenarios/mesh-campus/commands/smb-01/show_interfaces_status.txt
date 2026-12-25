@@ -1,0 +1,16 @@
+                                             Flow Link          Back   Mdix
+Port     Type         Duplex  Speed Neg      ctrl State       Pressure Mode
+-------- ------------ ------  ----- -------- ---- ----------- -------- -------
+gi1/0/1  1G-Copper    Full    1000  Enabled  Off  Up          Disabled On
+gi1/0/2  1G-Copper    Full    1000  Enabled  Off  Up          Disabled On
+gi1/0/3  1G-Copper    Full    1000  Enabled  Off  Up          Disabled On
+gi1/0/4  1G-Copper      --      --     --     --  Down           --     --
+gi1/0/5  1G-Copper      --      --     --     --  Down           --     --
+gi1/0/6  1G-Copper      --      --     --     --  Down           --     --
+te1/0/1  10G-Fiber      --      --     --     --  Down           --     --
+
+                                          Flow    Link
+PO       Type         Duplex  Speed  Neg      control  State
+-------- ------------ ------  -----  -------- -------  -----------
+Po1      --             --      --      --       --    Down
+*: The interface was suspended by the system.

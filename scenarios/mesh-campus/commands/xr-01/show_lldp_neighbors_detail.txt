@@ -1,0 +1,25 @@
+Thu Dec 25 10:14:02.318 UTC
+Capability codes:
+        (R) Router, (B) Bridge, (T) Telephone, (C) DOCSIS Cable Device
+        (W) WLAN Access Point, (P) Repeater, (S) Station, (O) Other
+
+------------------------------------------------
+Local Interface: GigabitEthernet0/0/0/0
+Chassis id: 5254.00cc.0400
+Port id: Ethernet1/2
+Port Description: to xr-01 GigabitEthernet0/0/0/0
+System Name: nx-01
+
+System Description: 
+Cisco Nexus Operating System (NX-OS) Software 9.3(10)
+Copyright (c) 2002-2022, Cisco Systems, Inc. All rights reserved.
+
+Time remaining: 108 seconds
+Hold Time: 120 seconds
+System Capabilities: B,R
+Enabled Capabilities: B,R
+Management Addresses:
+  IPv4 address: 10.20.0.204
+
+
+Total entries displayed: 1
