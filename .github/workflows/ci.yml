@@ -16,9 +16,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # go.mod (and x/crypto, x/sys) require Go 1.24, so 1.24 is the floor.
+        # go.mod (and x/crypto, x/sys) require Go 1.26, so 1.26 is the floor.
         # Older versions can't build this module. Add each new Go release here.
-        go: ['1.24', '1.25', '1.26', '1.27']
+        go: ['1.26', '1.27']
     env:
       # Without this, Go silently downloads a newer toolchain when go.mod asks
       # for one, so a matrix entry could end up testing a different Go version.

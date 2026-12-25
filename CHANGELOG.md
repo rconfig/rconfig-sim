@@ -19,11 +19,44 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `--max-session` (default `5m`) sets how long a session may last before the simulator
   closes it. Raise it for `latency` devices whose sessions run past 5 minutes, or the
   simulator, not the client under test, ends them. A `hang` device still adds its hang.
+- **Volatile config lines**: `--volatile-line 'ntp clock-period %d'` adds a line to the
+  running config of `--volatile-count` devices, with a new value on every read, so repeated
+  backups find changes. `--volatile-seed` (default 42) decides which devices, across the whole
+  manifest. Cisco IOS only; startup fails if fewer devices can carry the line than asked for.
+  New metrics `rcfgsim_volatile_devices` and `rcfgsim_volatile_reads_total`, present only when
+  the feature is on. See [Volatile config lines](README.md#volatile-config-lines).
+- **Upload generator**: a new binary, `rcfg-sim-push`, uploads the stored configs of chosen
+  manifest devices to `--target` over FTP, SFTP or TFTP at a steady rate (`--rate` with
+  `--duration`, or `--once`), then prints the same JSON summary as `rcfg-sim-trap`. Devices are
+  chosen with `--count` or `--percent` and `--seed`, independently of the volatile and profile
+  picks. File names come from `--name-template` (`{hostname}` `{ip}` `{port}` `{seq}` `{ts}`
+  `{map}`, with `--name-map`). `--volatile-line` makes every upload differ. The user name and
+  password come only from the environment variables named by `--user-env` and `--pass-env`.
+  SFTP always checks the host key against `--known-hosts`. Metrics with `--metrics-addr`:
+  `rcfgsim_uploads_total`, `rcfgsim_upload_bytes_total`, `rcfgsim_upload_duration_seconds`.
+  New dependencies: `github.com/pkg/sftp` (BSD-2-Clause, with `github.com/kr/fs`, BSD-3-Clause)
+  and `github.com/jlaffaye/ftp` (ISC). See [Upload generator](README.md#upload-generator).
+- **SNMP trap generator**: a new binary, `rcfg-sim-trap`, sends SNMPv2c traps to `--target`
+  at `--rate` traps per second (`--burst` per tick) for `--duration`, on an absolute
+  schedule that catches up after a pause. `--source-ips` sends from each IP in turn, and
+  `--seq-oid` adds a rising sequence number. The community is read from the environment
+  variable named by `--community-env`, never from a flag, and is never logged. It ends
+  with a JSON summary (also `--summary-out`) giving the achieved rate, the overall drift and
+  the worst one-minute drift. With `--metrics-addr`, metrics `rcfgsim_traps_sent_total`,
+  `rcfgsim_trap_send_errors_total`, `rcfgsim_trap_target_rate` and
+  `rcfgsim_trap_schedule_lag_seconds`. `make build` and `make install` include it. See
+  [SNMP trap generator](README.md#snmp-trap-generator).
+- In the mesh-campus scenario, access-01 now answers `show mac address-table` and `show ip arp`, and its `show interfaces` and config list every port they use, all agreeing with its neighbours. See [mesh-campus](scenarios/mesh-campus/README.md).
 
 ### Changed
 
 - The 5-minute session cap is extended by the hang for a `hang` device, so long hangs are
   not cut short. Sessions on other devices keep the 5-minute cap.
+
+### Security
+
+- Go dependencies updated, including the SSH library (`golang.org/x/crypto` v0.62.0), fixing
+  known SSH server vulnerabilities. Building from source now needs Go 1.26 or newer.
 
 ## [0.0.5] — 2026-09-27
 

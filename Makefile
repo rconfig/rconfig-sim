@@ -29,6 +29,8 @@ all: build
 build:
 	$(BUILD_ENV) go build $(GOFLAGS) -ldflags '$(LDFLAGS)' -o $(BIN_DIR)/rcfg-sim ./cmd/rcfg-sim
 	$(BUILD_ENV) go build $(GOFLAGS) -ldflags '$(LDFLAGS)' -o $(BIN_DIR)/rcfg-sim-gen ./cmd/rcfg-sim-gen
+	$(BUILD_ENV) go build $(GOFLAGS) -ldflags '$(LDFLAGS)' -o $(BIN_DIR)/rcfg-sim-trap ./cmd/rcfg-sim-trap
+	$(BUILD_ENV) go build $(GOFLAGS) -ldflags '$(LDFLAGS)' -o $(BIN_DIR)/rcfg-sim-push ./cmd/rcfg-sim-push
 
 test:
 	go test ./...
@@ -60,6 +62,12 @@ install: build
 	fi
 	@if [ "$$(realpath -m $(BIN_DIR)/rcfg-sim-gen)" != "$$(realpath -m $(PREFIX)/bin/rcfg-sim-gen)" ]; then \
 		install -m 0755 $(BIN_DIR)/rcfg-sim-gen $(PREFIX)/bin/rcfg-sim-gen; \
+	fi
+	@if [ "$$(realpath -m $(BIN_DIR)/rcfg-sim-trap)" != "$$(realpath -m $(PREFIX)/bin/rcfg-sim-trap)" ]; then \
+		install -m 0755 $(BIN_DIR)/rcfg-sim-trap $(PREFIX)/bin/rcfg-sim-trap; \
+	fi
+	@if [ "$$(realpath -m $(BIN_DIR)/rcfg-sim-push)" != "$$(realpath -m $(PREFIX)/bin/rcfg-sim-push)" ]; then \
+		install -m 0755 $(BIN_DIR)/rcfg-sim-push $(PREFIX)/bin/rcfg-sim-push; \
 	fi
 	install -d $(PREFIX)/deploy/systemd
 	@if [ "$$(realpath -m deploy/systemd/rcfg-sim-instance.env.sample)" != "$$(realpath -m $(PREFIX)/deploy/systemd/rcfg-sim-instance.env.sample)" ]; then \
@@ -103,6 +111,8 @@ uninstall:
 	rm -f $(LIMITS_DIR)/rcfg-sim.conf
 	rm -f $(PREFIX)/bin/rcfg-sim
 	rm -f $(PREFIX)/bin/rcfg-sim-gen
+	rm -f $(PREFIX)/bin/rcfg-sim-trap
+	rm -f $(PREFIX)/bin/rcfg-sim-push
 	systemctl daemon-reload
 	@echo "uninstall complete. $(PREFIX)/configs, $(ETC_DIR), and the rcfgsim user were left in place."
 

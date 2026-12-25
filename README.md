@@ -36,6 +36,8 @@ Stand up 50,000 fake network devices on a single Linux host. Each one speaks rea
 - [Full deployment](#full-deployment)
 - [Operational runbook](#operational-runbook)
 - [Fault injection](#fault-injection)
+- [SNMP trap generator](#snmp-trap-generator)
+- [Upload generator](#upload-generator)
 - [Metrics reference](#metrics-reference)
 - [Configuration templates](#configuration-templates)
 - [Command files](#command-files)
@@ -108,6 +110,8 @@ You cannot answer any of these with unit tests or a lab of ten devices. You need
 - **Cisco-style command parsing** — prefix matching (`sh run` → `show running-config`), ambiguity detection, enable mode, deterministic serial numbers
 - **Pluggable multi-vendor drivers** — per-device personality selected from the manifest `template` column. Ships `cisco_ios` (also used for Arista EOS), `junos` (Juniper operational mode), and TL1-over-SSH drivers for the Ciena 6500, Infinera DTN-X and Cisco ONS 15454 (in-band `ACT-USER` login, `;`-terminated `RTRV-*` verbs, per-vendor neighbour grammars). New vendors are one driver file plus one generator model entry.
 - **Command files** — `--commands-root` answers any CLI command per device from `DIR/<hostname>/<slug>.txt`, for output the generator does not produce (LLDP/CDP neighbours, interface tables). Off by default; see [Command files](#command-files) and the multi-vendor [mesh-campus scenario](scenarios/mesh-campus/).
+- **SNMP trap generator** — `rcfg-sim-trap` sends SNMPv2c traps at a steady rate for a fixed time and reports how closely it held the rate; see [SNMP trap generator](#snmp-trap-generator)
+- **Upload generator** — `rcfg-sim-push` uploads device configs over FTP, SFTP or TFTP at a steady rate, the way devices push their own configs; see [Upload generator](#upload-generator)
 - **Fully static binaries** — `CGO_ENABLED=0`, no runtime dependencies beyond glibc 2.34
 - **36 runnable manual test samples** covering every feature path
 
@@ -1201,6 +1205,109 @@ The manifest takes an optional 11th column, `profile`, holding one profile witho
 - `refuse` sessions count as `rcfgsim_sessions_total{result="error"}`. `disconnect` sessions count as `{result="disconnect"}` and under `rcfgsim_faults_injected_total{type="disconnect_mid"}`. Hung sessions show in `rcfgsim_session_duration_seconds`.
 - Profiles work for every driver: Cisco IOS, Junos and the TL1 personalities.
 
+## Volatile config lines
+
+Generated configs never change, so a second backup of the fleet finds no changes. A **volatile line** makes a fixed set of devices return a running config that differs on every read, for testing change detection at scale.
+
+```bash
+rcfg-sim \
+  --volatile-line 'ntp clock-period %d' \
+  --volatile-count 7000 \
+  --volatile-seed 42 \
+  ...
+```
+
+- `--volatile-line` is the line to add, with exactly one `%d`. Each read fills it with a new number. Empty (the default) turns the feature off, and the simulator logs `volatile: off`.
+- `--volatile-count` is how many devices carry the line, counted across the **whole manifest**, not per instance. Every instance reads the manifest's hostnames, ranks them by a hash of `--volatile-seed` (default 42) and the hostname, and takes the lowest N. So the same seed picks the same devices on every run, however the fleet is split across IPs. The pick is independent of `--device-profiles`.
+- Only Cisco IOS devices can carry the line, and only they are counted. If fewer than `--volatile-count` can carry it, the simulator logs an error and refuses to start, so a run always has exactly the count asked for.
+- The line goes after the last `ntp server` line, or before the final `end` when there is none. It is added to `show running-config` only. `show startup-config` stays the stored file, as on a device that has not saved.
+- Faults and profiles apply as usual. A `--commands-root` file for `show running-config` takes precedence over the volatile line.
+- At startup each instance logs `volatile line active` with its device count and up to 50 hostnames. Two metrics appear only while the feature is on: `rcfgsim_volatile_devices` (gauge, this instance's devices) and `rcfgsim_volatile_reads_total` (counter, reads served with a fresh line).
+
+## SNMP trap generator
+
+`rcfg-sim-trap` sends SNMPv2c traps to one receiver at a steady rate for a fixed time, for load-testing a trap receiver. When it finishes, it prints a JSON summary of how closely it held the rate.
+
+```bash
+export RCFG_SIM_TRAP_COMMUNITY='<community>'   # e.g. read -rs RCFG_SIM_TRAP_COMMUNITY; export RCFG_SIM_TRAP_COMMUNITY
+rcfg-sim-trap \
+  --target 192.0.2.10:162 \
+  --rate 20 --burst 5 --duration 30m \
+  --source-ips 192.0.2.21,192.0.2.22 \
+  --seq-oid 1.3.6.1.4.1.8072.9999.1 \
+  --summary-out trap-summary.json
+```
+
+- **Receiver.** `--target host:port` is required and has no default.
+- **Community.** It is read only from the environment variable named by `--community-env` (default `RCFG_SIM_TRAP_COMMUNITY`), never from a flag. It is never logged, and never written to the summary. If the variable is unset or empty, the generator refuses to start.
+- **Pacing.** Every `burst/rate` seconds a tick sends `--burst` traps back to back, so 20/s with burst 5 is 5 traps every 250 ms. Tick *k* is due at `start + k·burst/rate`. A late tick sends at once and the next keeps its own time, so a pause catches up instead of shifting the run, and error never builds up over a long run.
+- **Traps.** Each trap carries `sysUpTime.0`, `snmpTrapOID.0` (`--trap-oid`, default linkDown `1.3.6.1.6.3.1.1.5.3`) and, with `--seq-oid`, a Counter32 that rises by 1 per trap, so a receiver can count exactly what arrived and spot gaps.
+- **Sources.** `--source-ips` sends from each local IP in turn, e.g. the simulator's listener aliases. Without it, the operating system picks the source address.
+- **Stopping.** Ctrl-C or SIGTERM stops early, and the summary is still printed.
+
+The summary is one JSON line on stdout, and is also written to `--summary-out` when it is set:
+
+| Field | Meaning |
+|---|---|
+| `target_rate`, `burst`, `duration_seconds` | What was asked for |
+| `elapsed_seconds` | How long the run took |
+| `sent`, `errors` | Traps sent, and sends that failed |
+| `achieved_rate` | `sent / elapsed_seconds` |
+| `drift_pct` | How far `achieved_rate` is from `target_rate`, in percent |
+| `worst_minute_drift_pct` | The largest deviation of any full minute from `rate × 60`, in percent. The partial last minute is left out |
+| `full_minutes` | How many full minutes that covers |
+| `max_lag_seconds` | The latest any tick fired against its schedule |
+| `started`, `finished` | UTC times |
+
+With `--metrics-addr`, `/metrics` serves `rcfgsim_traps_sent_total`, `rcfgsim_trap_send_errors_total`, `rcfgsim_trap_target_rate` and `rcfgsim_trap_schedule_lag_seconds`. There is no metrics listener without it.
+
+---
+
+## Upload generator
+
+`rcfg-sim-push` uploads the configs of chosen manifest devices to one receiver over FTP, SFTP or TFTP, the way devices push their own configs, at a steady rate. Each upload opens its own connection, logs in where the protocol has a login, writes one file and closes. When it finishes, it prints a JSON summary in the same form as `rcfg-sim-trap`.
+
+```bash
+# SFTP: the receiver's host key must be in a known_hosts file
+ssh-keyscan -p 2222 192.0.2.10 > ./receiver.known_hosts   # then check the fingerprint with the receiver's owner
+read -rs RCFG_SIM_PUSH_USER; export RCFG_SIM_PUSH_USER
+read -rs RCFG_SIM_PUSH_PASS; export RCFG_SIM_PUSH_PASS
+rcfg-sim-push \
+  --protocol sftp --target 192.0.2.10:2222 --remote-dir upload \
+  --known-hosts ./receiver.known_hosts \
+  --manifest /opt/rcfg-sim/manifest.csv --count 10 --once --rate 1 \
+  --name-template '{hostname}-{ts}.cfg' \
+  --summary-out push-summary.json
+
+# TFTP: no login
+rcfg-sim-push --protocol tftp --target 192.0.2.10:69 \
+  --manifest /opt/rcfg-sim/manifest.csv --percent 5 --rate 2 --duration 30m
+```
+
+- **Receiver.** `--target host:port` is required and has no default. `--remote-dir` is the directory on an FTP or SFTP receiver (default: the login directory). TFTP has no directories: the server decides where files go.
+- **Protocols.**
+  - `sftp`: password login. The host key is always checked against `--known-hosts`, an OpenSSH known_hosts file. There is no option to skip the check. For a port other than 22, the entry must read `[host]:port`, which is what `ssh-keyscan -p` writes.
+  - `ftp`: plain FTP in passive mode (EPSV when the server offers it, otherwise PASV). FTP sends the user name and password unencrypted, so the generator prints a warning at start. Use it only on a trusted network.
+  - `tftp`: an RFC 1350 write request in octet mode, with no login. The transfer continues with the port the server answers from, and packets from any other port are ignored. A lost packet is sent again, up to 5 times.
+- **Credentials.** The user name and password are read only from the environment variables named by `--user-env` and `--pass-env` (defaults `RCFG_SIM_PUSH_USER` and `RCFG_SIM_PUSH_PASS`), never from flags. They are never logged, and never written to the summary. If either is unset or empty, the generator refuses to start.
+- **Devices.** `--count` or `--percent` picks devices from the whole manifest. They are ranked by a hash of `--seed` and the hostname, so the same seed always picks the same devices. These picks are independent of the volatile-line and device-profile picks.
+- **Content.** Each upload is the device's stored config file. With `--volatile-line` (Cisco IOS devices only), every upload carries the same changing line as [Volatile config lines](#volatile-config-lines), so no two uploads of a device are the same.
+- **File names.** `--name-template` (default `{hostname}-{ts}.cfg`) takes the tokens below. A name must be a plain file name.
+
+  | Token | Value |
+  |---|---|
+  | `{hostname}`, `{ip}`, `{port}` | The device's manifest values |
+  | `{seq}` | The upload's number in the run, from 1 |
+  | `{ts}` | The upload time in UTC, e.g. `20260304T050607Z` |
+  | `{map}` | The device's value in `--name-map`, a `hostname,value` CSV. Every chosen device needs a row |
+
+- **How long.** `--once` uploads each chosen device once, at `--rate`, then stops. `--duration` keeps going round the chosen devices until it ends. An upload slower than `1/rate` shows as lag and drift in the summary. `--timeout` (default 30s) limits each upload.
+- **Pacing and stopping** work as in the [SNMP trap generator](#snmp-trap-generator), with one upload per tick.
+
+The summary adds `protocol`, `target`, `devices` (how many devices were chosen) and `bytes` (bytes of successful uploads) to the trap generator's fields. `sent` counts successful uploads and `errors` failed ones; each failure is also logged with its file name and error.
+
+With `--metrics-addr`, `/metrics` serves `rcfgsim_uploads_total{protocol,result}` (`result` is `ok` or `error`), `rcfgsim_upload_bytes_total{protocol}` and the histogram `rcfgsim_upload_duration_seconds{protocol}`. There is no metrics listener without it.
+
 ---
 
 ## Metrics reference
@@ -1579,6 +1686,51 @@ SSH server. One instance per IP alias.
 --max-concurrent-sessions int  Hard cap on concurrent sessions (default 5000)
 --max-session duration         Longest a session may last before it is closed; a hang profile adds its hang (default 5m)
 --commands-root string         Per-device command output files, DIR/<hostname>/<slug>.txt (default "" = off)
+--log-level string             error|warn|info|debug (default "info")
+```
+
+### `rcfg-sim-trap`
+
+SNMPv2c trap generator. The community comes from an environment variable, never a flag.
+
+```
+--target string                Receiver host:port (required)
+--rate float                   Traps per second (required)
+--burst int                    Traps sent back to back on each tick (default 1)
+--duration duration            How long to send, e.g. 30m (required)
+--trap-oid string              snmpTrapOID.0 of every trap (default "1.3.6.1.6.3.1.1.5.3", linkDown)
+--seq-oid string               OID of a Counter32 varbind rising by 1 per trap (default "" = none)
+--source-ips string            Comma-separated local IPs to send from, in turn (default "" = the OS picks)
+--community-env string         Environment variable holding the community (default "RCFG_SIM_TRAP_COMMUNITY")
+--metrics-addr string          HTTP addr for /metrics (default "" = off)
+--summary-out string           Also write the JSON summary to this file (default "")
+--log-level string             error|warn|info|debug (default "info")
+```
+
+### `rcfg-sim-push`
+
+FTP, SFTP and TFTP upload generator. The user name and password come from environment variables, never flags.
+
+```
+--protocol string              ftp, sftp or tftp (required)
+--target string                Receiver host:port (required)
+--remote-dir string            Directory on the receiver, ftp and sftp (default "" = the login directory)
+--manifest string              The generator's manifest.csv (required)
+--count int                    How many devices upload (this or --percent)
+--percent float                What share of the manifest uploads, in percent (this or --count)
+--seed int                     Decides which devices; same seed, same devices (default 1)
+--rate float                   Uploads per second (required)
+--duration duration            How long to upload, going round the devices (this or --once)
+--once                         Upload each chosen device once, then stop (this or --duration)
+--name-template string         File name; tokens {hostname} {ip} {port} {seq} {ts} {map} (default "{hostname}-{ts}.cfg")
+--name-map string              hostname,value CSV giving {map} (default "")
+--volatile-line string         Add this changing line to every upload, Cisco IOS devices only (default "" = off)
+--user-env string              Environment variable holding the user name, ftp and sftp (default "RCFG_SIM_PUSH_USER")
+--pass-env string              Environment variable holding the password, ftp and sftp (default "RCFG_SIM_PUSH_PASS")
+--known-hosts string           OpenSSH known_hosts file with the receiver's host key, sftp (required for sftp)
+--timeout duration             Time limit for one upload (default 30s)
+--metrics-addr string          HTTP addr for /metrics (default "" = off)
+--summary-out string           Also write the JSON summary to this file (default "")
 --log-level string             error|warn|info|debug (default "info")
 ```
 

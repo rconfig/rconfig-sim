@@ -19,6 +19,13 @@ Links:
 
 Chassis IDs match a MAC in each device's `show interfaces`, so Mesh should resolve identities by MAC.
 
+access-01 also answers `show mac address-table` and `show ip arp`, and both agree with its neighbours:
+
+- The MAC table holds 20 entries: three CPU entries, six MACs learned on the Gi0/1 uplink (core-01's `5254.00aa.0101` among them), ap-lobby-01's `00a2.eeb1.5c10` on Gi0/24, and ten endpoints on Gi0/3 to Gi0/12, five in VLAN 10 and five in VLAN 20.
+- The ARP table holds 5 Vlan1 entries: the gateway core-01 (10.20.0.1), dist-01 (10.20.0.2), access-01 itself (10.20.0.3) and two hosts (10.20.0.10 and 10.20.0.11). Each MAC is also in the MAC table on Gi0/1.
+- ap-lobby-01 (10.20.10.50) is not in the ARP table, because access-01 has no address in its subnet.
+- `show interfaces` lists Vlan1, Gi0/2 (router1) and every port the MAC table uses (Gi0/1, Gi0/3 to Gi0/12 and Gi0/24), each with a description, as the config does. Two descriptions are wrong on purpose, for a Mesh check: Gi0/7 says `spare` but has an endpoint on it, and Gi0/11 says `AP meeting room` but has an ordinary endpoint and no LLDP neighbour.
+
 ## Run
 
 The manifest `ip` column holds the address rConfig reaches the sim on (checked in as `10.1.1.2`), and `config_file` paths are absolute. Adjust both for your host, then:
