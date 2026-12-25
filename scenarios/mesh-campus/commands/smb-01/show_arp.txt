@@ -1,0 +1,6 @@
+ARP timeout: 60000 Seconds
+
+VLAN       Interface       IP Address      HW Address         Status
+---------- --------------- --------------- ------------------ ----------
+VLAN 1     gi1/0/1         10.20.0.1       52:54:00:aa:01:01  Dynamic
+VLAN 1     gi1/0/1         10.20.0.204     52:54:00:cc:04:00  Dynamic

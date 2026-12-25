@@ -1,0 +1,10 @@
+MAC flags (S - static MAC, D - dynamic MAC, L - locally learned, P - Persistent static)
+
+Ethernet switching table : 4 entries, 4 learned
+Routing instance : default-switch
+   Vlan                MAC                 MAC       Age      Logical
+   name                address             flags              interface
+   default             00:50:56:a1:2b:3c   D         -        ge-0/0/0.0
+   default             00:50:56:a1:2b:3d   D         -        ge-0/0/0.0
+   default             52:54:00:aa:01:01   D         -        ge-0/0/0.0
+   default             7c:95:f3:aa:03:00   D         -        ge-0/0/0.0

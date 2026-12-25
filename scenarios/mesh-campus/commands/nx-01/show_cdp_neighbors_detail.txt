@@ -1,0 +1,35 @@
+----------------------------------------
+Device ID:xr-01
+System Name: xr-01
+
+Interface address(es):
+    IPv4 Address: 10.20.0.205
+Platform: cisco IOS-XRv 9000, Capabilities: Router
+Interface: Ethernet1/2, Port ID (outgoing port): GigabitEthernet0/0/0/0
+Holdtime: 141 sec
+
+Version:
+Cisco IOS XR Software, Version 7.5.2[Default]
+
+Advertisement Version: 2
+Duplex: full
+Mgmt address(es):
+    IPv4 Address: 10.20.0.205
+
+----------------------------------------
+Device ID:smb-01
+System Name: 
+
+Interface address(es):
+    IPv4 Address: 10.20.0.207
+Platform: Cisco CBS350-24T, Capabilities: Switch IGMP
+Interface: Ethernet1/4, Port ID (outgoing port): gi1/0/1
+Holdtime: 133 sec
+
+Version:
+3.2.0.84
+
+Advertisement Version: 2
+Duplex: full
+Mgmt address(es):
+    IPv4 Address: 10.20.0.207

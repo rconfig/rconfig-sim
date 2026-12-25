@@ -1,0 +1,46 @@
+Capability codes:
+  (R) Router, (B) Bridge, (T) Telephone, (C) DOCSIS Cable Device
+  (W) WLAN Access Point, (P) Repeater, (S) Station, (O) Other
+Device ID            Local Intf      Hold-time  Capability  Port ID
+
+Chassis id: 5254.00aa.0101
+Port id: Ethernet3
+Local Port id: Eth1/1
+Port Description: to nx-01 Ethernet1/1
+System Name: core-01
+System Description: Arista Networks EOS version 4.31.2F running on an Arista vEOS-lab
+Time remaining: 104 seconds
+System Capabilities: B, R
+Enabled Capabilities: B, R
+Management Address: 10.20.0.1
+Management Address IPV6: not advertised
+Vlan ID: not advertised
+
+Chassis id: 5254.00dd.0500
+Port id: Gi0/0/0/0
+Local Port id: Eth1/2
+Port Description: to nx-01 Ethernet1/2
+System Name: xr-01
+System Description: Cisco IOS XR Software, Version 7.5.2[Default]
+Copyright (c) 2022 by Cisco Systems, Inc.
+Time remaining: 97 seconds
+System Capabilities: B, R
+Enabled Capabilities: R
+Management Address: 10.20.0.205
+Management Address IPV6: not advertised
+Vlan ID: not advertised
+
+Chassis id: 5254.00ff.0700
+Port id: gi1/0/1
+Local Port id: Eth1/4
+Port Description: to nx-01 Ethernet1/4
+System Name: smb-01
+System Description: CBS350-24T 24-Port Gigabit Managed Switch
+Time remaining: 88 seconds
+System Capabilities: B, R
+Enabled Capabilities: B
+Management Address: 10.20.0.207
+Management Address IPV6: not advertised
+Vlan ID: not advertised
+
+Total entries displayed: 3

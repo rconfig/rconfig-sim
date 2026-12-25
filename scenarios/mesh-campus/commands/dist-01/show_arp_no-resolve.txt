@@ -1,0 +1,6 @@
+MAC Address       Address         Interface                Flags
+52:54:00:aa:01:01 10.20.0.1       fxp0.0                   none
+7c:95:f3:aa:03:00 10.20.0.3       fxp0.0                   none
+00:50:56:a1:2b:3c 10.20.0.10      fxp0.0                   none
+00:50:56:a1:2b:3d 10.20.0.11      fxp0.0                   none
+Total entries: 4

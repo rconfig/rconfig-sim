@@ -1,0 +1,17 @@
+Legend:
+        * - primary entry, G - Gateway MAC, (R) - Routed MAC, O - Overlay MAC
+        age - seconds since last seen,+ - primary entry using vPC Peer-Link
+   VLAN     MAC Address      Type      age     Secure NTFY   Ports
+---------+-----------------+--------+---------+------+----+------------------
+G    -     5254.00cc.0401    static   -         F      F    sup-eth1(R)
+*    1     5254.00aa.0101    dynamic  120       F      F    Eth1/1
+*    1     5254.00aa.0113    dynamic  60        F      F    Eth1/1
+*    1     2c6b.f5aa.0201    dynamic  240       F      F    Eth1/1
+*    1     7c95.f3aa.0300    dynamic  180       F      F    Eth1/1
+*    1     0050.56a1.2b3c    dynamic  30        F      F    Eth1/1
+*    1     0050.56a1.2b3d    dynamic  30        F      F    Eth1/1
+*    1     5254.00dd.0500    dynamic  90        F      F    Eth1/2
+*    1     5254.00ee.0611    dynamic  10        F      F    Eth1/3
+*    1     5254.00ff.0700    dynamic  150       F      F    Eth1/4
+*   30     0011.32b4.7a01    dynamic  20        F      F    Eth1/4
+*   30     0011.32b4.7a02    dynamic  45        F      F    Eth1/4

@@ -1,0 +1,12 @@
+-------------------------
+Device ID: nx-01(SIM00000401)
+Advertisement version: 2
+Entry address(es):
+   IP address: 10.20.0.204
+Platform: N9K-9000v,  Capabilities: Router Switch
+Interface: gi1/0/1,  Port ID (outgoing port): Ethernet1/4
+Time To Live : 147 sec
+Version :
+Cisco Nexus Operating System (NX-OS) Software, Version 9.3(10)
+Duplex: full
+sysName: nx-01

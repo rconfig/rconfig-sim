@@ -1,0 +1,62 @@
+mgmt0 is up
+admin state is up,
+  Hardware: 1000/10000 Ethernet, address: 5254.00cc.0400 (bia 5254.00cc.0400)
+  Description: oob management
+  Internet Address is 10.20.0.204/24
+  MTU 1500 bytes, BW 1000000 Kbit, DLY 10 usec
+  reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, medium is broadcast
+  full-duplex, 1000 Mb/s
+Ethernet1/1 is up
+admin state is up,
+  Hardware: 1000/10000 Ethernet, address: 5254.00cc.0411 (bia 5254.00cc.0411)
+  Description: to core-01 Ethernet3
+  MTU 9216 bytes, BW 1000000 Kbit, DLY 10 usec
+  reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, medium is broadcast
+  full-duplex, 1000 Mb/s
+Ethernet1/2 is up
+admin state is up,
+  Hardware: 1000/10000 Ethernet, address: 5254.00cc.0412 (bia 5254.00cc.0412)
+  Description: to xr-01 GigabitEthernet0/0/0/0
+  MTU 9216 bytes, BW 1000000 Kbit, DLY 10 usec
+  reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, medium is broadcast
+  full-duplex, 1000 Mb/s
+Ethernet1/3 is up
+admin state is up,
+  Hardware: 1000/10000 Ethernet, address: 5254.00cc.0413 (bia 5254.00cc.0413)
+  Description: to asa-01 inside
+  MTU 9216 bytes, BW 1000000 Kbit, DLY 10 usec
+  reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, medium is broadcast
+  full-duplex, 1000 Mb/s
+Ethernet1/4 is up
+admin state is up,
+  Hardware: 1000/10000 Ethernet, address: 5254.00cc.0414 (bia 5254.00cc.0414)
+  Description: to smb-01 gi1/0/1
+  MTU 9216 bytes, BW 1000000 Kbit, DLY 10 usec
+  reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, medium is broadcast
+  full-duplex, 1000 Mb/s
+Ethernet1/5 is down (Link not connected)
+admin state is up,
+  Hardware: 1000/10000 Ethernet, address: 5254.00cc.0415 (bia 5254.00cc.0415)
+  MTU 9216 bytes, BW 1000000 Kbit, DLY 10 usec
+  reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, medium is broadcast
+  auto-duplex, auto-speed
+Ethernet1/6 is down (Administratively down)
+admin state is down,
+  Hardware: 1000/10000 Ethernet, address: 5254.00cc.0416 (bia 5254.00cc.0416)
+  MTU 1500 bytes, BW 1000000 Kbit, DLY 10 usec
+  auto-duplex, auto-speed
+loopback0 is up
+admin state is up,
+  Hardware: Loopback
+  Description: router id
+  Internet Address is 10.255.0.4/32
+  MTU 1500 bytes, BW 8000000 Kbit, DLY 5000 usec
+Vlan1 is up, line protocol is up
+  Hardware is EtherSVI, address is 5254.00cc.0401
+  MTU 1500 bytes, BW 1000000 Kbit, DLY 10 usec

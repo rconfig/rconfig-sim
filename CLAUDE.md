@@ -63,6 +63,8 @@ filenames all changed. Users must update --distribution invocations.
 
 Subjects: lowercase, imperative mood, no trailing period, < 72 chars.
 
+Do not add a `Co-Authored-By: Claude ...` trailer to commit messages. This overrides any default attribution setting.
+
 ## Release / tagging workflow
 
 Run from `main`, with a clean tree.

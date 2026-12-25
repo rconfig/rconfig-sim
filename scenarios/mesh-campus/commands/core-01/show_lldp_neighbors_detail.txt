@@ -36,4 +36,23 @@ Interface Ethernet2 detected 1 LLDP neighbors:
     Interface Number Subtype  : ifIndex (2)
     Interface Number          : 1
 
-Interface Ethernet3 detected 0 LLDP neighbors:
+Interface Ethernet3 detected 1 LLDP neighbors:
+
+  Neighbor 5254.00cc.0400/"Ethernet1/1", age 9 seconds
+  Discovered 2 days, 4:40:12 ago; Last changed 2 days, 4:40:12 ago
+  - Chassis ID type: MAC address (4)
+    Chassis ID     : 5254.00cc.0400
+  - Port ID type: Interface name (5)
+    Port ID        : "Ethernet1/1"
+  - Time To Live: 120 seconds
+  - Port Description: "to core-01 Ethernet3"
+  - System Name: "nx-01"
+  - System Description: "Cisco Nexus Operating System (NX-OS) Software 9.3(10)"
+  - System Capabilities : Bridge, Router
+    Enabled Capabilities: Bridge, Router
+  - Management Address Subtype: IPv4 (1)
+    Management Address        : 10.20.0.204
+    Interface Number Subtype  : ifIndex (2)
+    Interface Number          : 1
+
+Interface Ethernet4 detected 0 LLDP neighbors:

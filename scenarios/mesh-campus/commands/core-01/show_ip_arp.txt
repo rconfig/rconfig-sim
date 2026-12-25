@@ -1,0 +1,9 @@
+Address         Age (min)  Hardware Addr   Interface
+10.20.0.2       11         2c6b.f5aa.0201  Management1
+10.20.0.3       4          7c95.f3aa.0300  Management1
+10.20.0.204     7          5254.00cc.0400  Management1
+10.20.0.205     2          5254.00dd.0500  Management1
+10.20.0.206     1          5254.00ee.0611  Management1
+10.20.0.207     15         5254.00ff.0700  Management1
+10.20.0.10      0          0050.56a1.2b3c  Management1
+10.20.0.11      23         0050.56a1.2b3d  Management1

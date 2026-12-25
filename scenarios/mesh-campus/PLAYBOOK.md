@@ -9,6 +9,12 @@ How to stand up the mesh-campus scenario by hand and test rConfig Mesh against i
 | core-01 | Arista EOS | 10.1.1.2:12700 | vEOS |
 | dist-01 | Juniper Junos | 10.1.1.2:12701 | vMX |
 | access-01 | Cisco IOS | 10.1.1.2:12702 | WS-C2960X |
+| nx-01 | Cisco NX-OS | 10.1.1.2:12703 | N9K |
+| xr-01 | Cisco IOS XR | 10.1.1.2:12704 | IOS-XRv 9000 |
+| asa-01 | Cisco ASA | 10.1.1.2:12705 | ASAv |
+| smb-01 | Cisco SMB | 10.1.1.2:12706 | CBS350 |
+
+The steps below are the rconfig8 prototype's and use the first three devices. The last four are for rConfig V9, which reads them with its own drivers.
 
 Plus the two real lab devices, router1 (10.1.1.170) and mikrotik (10.1.1.188).
 
@@ -27,7 +33,7 @@ make build
 
 The scenario lives at `scenarios/mesh-campus/` with `manifest.csv`, `configs/`, `commands/`, `README.md` and this playbook.
 
-**Check:** `ls scenarios/mesh-campus/commands` shows `access-01  core-01  dist-01`.
+**Check:** `ls scenarios/mesh-campus/commands` shows `access-01  asa-01  core-01  dist-01  nx-01  smb-01  xr-01`.
 
 The manifest `ip` column must be `10.1.1.2` and `config_file` paths must be absolute.
 
@@ -40,7 +46,7 @@ tmux new -s sim
 cd /var/www/html/rconfig-sim
 ./bin/rcfg-sim \
   --manifest scenarios/mesh-campus/manifest.csv \
-  --listen-ip 10.1.1.2 --port-start 12700 --port-count 3 \
+  --listen-ip 10.1.1.2 --port-start 12700 --port-count 7 \
   --commands-root scenarios/mesh-campus/commands \
   --password "" --enable-password "" \
   --metrics-addr 127.0.0.1:19100
@@ -48,7 +54,7 @@ cd /var/www/html/rconfig-sim
 
 Detach with `Ctrl-b d`. Reattach with `tmux attach -t sim`.
 
-**Check:** `ss -tlnp | grep -E '1270[0-2]'` shows three listeners.
+**Check:** `ss -tlnp | grep -E '1270[0-6]'` shows seven listeners.
 
 ## 4. Smoke test each device
 

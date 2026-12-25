@@ -8,8 +8,14 @@ Ethernet2 is up, line protocol is up (connected)
   Description: to access-01 Gi0/1
   Ethernet MTU 9214 bytes, BW 1000000 kbit
   Full-duplex, 1Gb/s, auto negotiation: off, uni-link: n/a
-Ethernet3 is down, line protocol is down (notconnect)
+Ethernet3 is up, line protocol is up (connected)
   Hardware is Ethernet, address is 5254.00aa.0113 (bia 5254.00aa.0113)
+  Description: to nx-01 Ethernet1/1
+  Ethernet MTU 9214 bytes, BW 1000000 kbit
+  Full-duplex, 1Gb/s, auto negotiation: off, uni-link: n/a
+Ethernet4 is up, line protocol is up (connected)
+  Hardware is Ethernet, address is 5254.00aa.0114 (bia 5254.00aa.0114)
+  Description: to virtual machine host
   Ethernet MTU 9214 bytes, BW 1000000 kbit
   Full-duplex, 1Gb/s, auto negotiation: off, uni-link: n/a
 Management1 is up, line protocol is up (connected)
